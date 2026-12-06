@@ -45,7 +45,10 @@ LDFLAGS:append = "${@ ' -lclog ' if d.getVar('LOC_CLOG_ENABLED') == 'yes' else '
 
 
 ##Entries for VMs
-PACKAGECONFIG:append = "${@bb.utils.contains('MACHINE_FEATURES', 'qti-vm-guest', 'loc-vm', '', d)}"
+PACKAGECONFIG:append = "${@bb.utils.contains('MACHINE_FEATURES', 'qti-vm-guest', ' loc-vm ', '', d)}"
+
+##Entries for EAPs
+PACKAGECONFIG:append = "${@bb.utils.contains('MACHINE_FEATURES', 'external-ap', ' loc-eap ', '', d)}"
 
 # enabling logcat for target which supports logd in both internal and external builds.
 # link with liblog, this library will take care of directing to logcat if logd is enabled, else
