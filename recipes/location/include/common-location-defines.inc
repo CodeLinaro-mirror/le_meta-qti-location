@@ -25,6 +25,9 @@ PACKAGECONFIG:sa535m = "loc-automotive loc-sa535m "
 # packageconfig for targets where WPA supplicant is used
 PACKAGECONFIG:sdmsteppe = "loc-iot "
 
+# packageconfig for RDK-B targets where service must start after rbus
+PACKAGECONFIG:echo = "loc-rdkb "
+
 ##Entries for VMs
 
 # No-op fallback definitions for PACKAGECONFIG options (Yocto 6.0 requires all set options to be defined)
@@ -32,6 +35,7 @@ PACKAGECONFIG[loc-automotive] = ""
 PACKAGECONFIG[loc-sa535m] = ""
 PACKAGECONFIG[loc-bootkpi] = ""
 PACKAGECONFIG[loc-iot] = ""
+PACKAGECONFIG[loc-rdkb] = ""
 PACKAGECONFIG[loc-vm] = ""
 PACKAGECONFIG:append = "${@bb.utils.contains('MACHINE_FEATURES', 'qti-vm-guest', 'loc-vm', '', d)}"
 

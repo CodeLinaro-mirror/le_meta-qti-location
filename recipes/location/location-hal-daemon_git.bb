@@ -28,6 +28,7 @@ SRC_URI +="file://location_hal_daemon.service"
 SRC_URI +="file://location_hal_daemon-tmpfilesd.conf"
 SRC_URI +="file://location_hal_daemon_auto.conf"
 SRC_URI +="file://location_hal_daemon_iot.conf"
+SRC_URI +="file://location_hal_daemon_rdkb.conf"
 
 FILES:${PN} += "${libdir}/*"
 FILES:${PN} += "/usr/include/*"
@@ -57,6 +58,13 @@ do_install:append () {
           install -d ${D}${sysconfdir}/systemd/system/location_hal_daemon.service.d
           install -m 0644 ${UNPACKDIR}/location_hal_daemon_iot.conf \
                   ${D}${sysconfdir}/systemd/system/location_hal_daemon.service.d/location_hal_daemon_iot.conf
+        fi
+
+        if ${@bb.utils.contains('PACKAGECONFIG', 'loc-rdkb', 'true', 'false', d)}; then
+          ## Install conf file for RDK-B targets to start after rbus.service
+          install -d ${D}${sysconfdir}/systemd/system/location_hal_daemon.service.d
+          install -m 0644 ${UNPACKDIR}/location_hal_daemon_rdkb.conf \
+                  ${D}${sysconfdir}/systemd/system/location_hal_daemon.service.d/location_hal_daemon_rdkb.conf
         fi
 
         if ${@bb.utils.contains('PACKAGECONFIG', 'loc-bootkpi', 'true', 'false', d)}; then
